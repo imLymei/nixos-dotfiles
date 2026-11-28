@@ -15,6 +15,7 @@
     git
     fastfetch
 
+    zed-editor
     discord
     steam
 
