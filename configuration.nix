@@ -1,0 +1,85 @@
+{ config, pkgs, ... }:
+
+{
+  imports =
+    [
+      ./hardware-configuration.nix
+    ];
+
+
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+
+
+  nix.settings.experimental-features = ["nix-command" "flakes"];
+
+
+  networking.hostName = "nixos"; # Define your hostname.
+  networking.networkmanager.enable = true;
+
+  services.pulseaudio.enable = false;
+
+  security.rtkit.enable = true;
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+  };
+
+  time.timeZone = "America/Sao_Paulo";
+
+
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+  };
+
+  services.xserver.videoDrivers = ["nvidia"];
+  hardware.nvidia = {
+    modesetting.enable = true;
+    powerManagement.enable = true;
+    open = true;
+    nvidiaSettings = true;
+    package = config.boot.kernelPackages.nvidiaPackages.latest;
+  };
+
+  services.getty.autologinUser = "lymei";
+
+
+  programs.hyprland = {
+    enable = true;
+    xwayland.enable = true;
+  };
+
+
+  users.users.lymei = {
+    isNormalUser = true;
+    extraGroups = [ "networkmanager" "wheel" ];
+  };
+
+  nixpkgs.config.allowUnfree = true;
+
+
+  environment.systemPackages = with pkgs; [
+    git
+    neovim
+    kitty
+    waybar
+    hyprpaper
+    hyprlauncher
+    firefox
+    pavucontrol
+    pamixer
+    kdePackages.dolphin
+  ];
+
+
+  fonts.packages = with pkgs; [
+    nerd-fonts.jetbrains-mono
+  ];
+
+
+  # NixOS base version - DO NOT CHANGE
+  system.stateVersion = "26.05";
+}
