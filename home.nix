@@ -1,6 +1,9 @@
-{ config, inputs, pkgs, ... }:
-
 {
+  config,
+  inputs,
+  pkgs,
+  ...
+}: {
   imports = [
     inputs.zen-browser.homeModules.default # (or .twilight / .beta depending on your flake)
   ];
@@ -17,7 +20,7 @@
 
     #nvim
     nil
-    nixpkgs-fmt
+    alejandra
     nodejs
     gcc
     python3
@@ -50,6 +53,20 @@
     '';
   };
 
+  programs.kitty = {
+    enable = true;
+    settings = {
+      background_opacity = "0.5";
+    };
+  };
+
+  programs.git = {
+    enable = true;
+    extraConfig = {
+      core.editor = "nvim";
+    };
+  };
+
   gtk = {
     enable = true;
     theme = {
@@ -59,7 +76,7 @@
   };
 
   dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
-  
+
   home.pointerCursor = {
     gtk.enable = true;
     x11.enable = true;
@@ -83,12 +100,12 @@
       height = 30;
       spacing = 8;
 
-      modules-left   = [ "hyprland/workspaces" "hyprland/window" ];
-      modules-center = [ "clock" ];
-      modules-right  = [ "pulseaudio" "network" "cpu" "memory" "custom/gpu" "tray" ];
+      modules-left = ["hyprland/workspaces" "hyprland/window"];
+      modules-center = ["clock"];
+      modules-right = ["pulseaudio" "network" "cpu" "memory" "custom/gpu" "tray"];
 
       "hyprland/workspaces" = {
-        all-outputs = false;          # each bar shows only its own monitor's workspaces
+        all-outputs = false; # each bar shows only its own monitor's workspaces
         on-click = "activate";
       };
 
@@ -103,7 +120,7 @@
       pulseaudio = {
         format = "{icon} {volume}%";
         format-muted = "muted";
-        format-icons.default = [ "" "" "" ];
+        format-icons.default = ["" "" ""];
         on-click = "pavucontrol";
       };
 
@@ -117,9 +134,9 @@
       memory.format = "mem {percentage}%";
 
       "custom/gpu" = {
-          exec = "nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits";
-          format = "GPU {}%";
-          interval = 2;
+        exec = "nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits";
+        format = "GPU {}%";
+        interval = 2;
       };
     };
 
