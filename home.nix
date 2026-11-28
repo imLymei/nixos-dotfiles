@@ -12,6 +12,9 @@
     git
     fastfetch
 
+    discord
+    steam
+
     #nvim
     nil
     nixpkgs-fmt
@@ -19,6 +22,13 @@
     gcc
     python3
     uv
+    ripgrep
+    fd
+    lazygit
+    unzip
+    wget
+    trash-cli
+    fzf
   ];
 
   programs.zen-browser = {
@@ -75,7 +85,7 @@
 
       modules-left   = [ "hyprland/workspaces" "hyprland/window" ];
       modules-center = [ "clock" ];
-      modules-right  = [ "pulseaudio" "network" "cpu" "memory" "tray" ];
+      modules-right  = [ "pulseaudio" "network" "cpu" "memory" "custom/gpu" "tray" ];
 
       "hyprland/workspaces" = {
         all-outputs = false;          # each bar shows only its own monitor's workspaces
@@ -105,6 +115,12 @@
 
       cpu.format = "cpu {usage}%";
       memory.format = "mem {percentage}%";
+
+      "custom/gpu" = {
+          exec = "nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits";
+          format = "GPU {}%";
+          interval = 2;
+      };
     };
 
     style = ''
@@ -145,6 +161,8 @@
     config.lib.file.mkOutOfStoreSymlink "/home/lymei/nixos-dotfiles/config/nvim";
   home.file.".config/hypr".source =
     config.lib.file.mkOutOfStoreSymlink "/home/lymei/nixos-dotfiles/config/hypr";
+  home.file.".config/fastfetch".source =
+    config.lib.file.mkOutOfStoreSymlink "/home/lymei/nixos-dotfiles/config/fastfetch/";
 
   home.stateVersion = "26.05";
 }

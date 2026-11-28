@@ -72,6 +72,10 @@
     pavucontrol
     pamixer
     kdePackages.dolphin
+    grim
+    slurp
+    wl-clipboard
+    tree-sitter
   ];
 
 
