@@ -10,6 +10,7 @@
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    luarocks.url = "github:nix-community/luarocks-nix";
   };
   
   outputs = { self, nixpkgs, home-manager, ... }@inputs: {

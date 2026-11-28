@@ -17,84 +17,9 @@
     nixpkgs-fmt
     nodejs
     gcc
+    python3
+    uv
   ];
-
-  programs.waybar = {
-  enable = true;
-
-  settings.main = {
-    layer = "top";
-    position = "top";
-    height = 30;
-    spacing = 8;
-
-    modules-left   = [ "hyprland/workspaces" "hyprland/window" ];
-    modules-center = [ "clock" ];
-    modules-right  = [ "pulseaudio" "network" "cpu" "memory" "tray" ];
-
-    "hyprland/workspaces" = {
-      all-outputs = false;          # each bar shows only its own monitor's workspaces
-      on-click = "activate";
-    };
-
-    "hyprland/window".max-length = 50;
-
-    clock = {
-      format = "{:%H:%M}";
-      format-alt = "{:%A, %d %B %Y}";
-      tooltip-format = "<tt>{calendar}</tt>";
-    };
-
-    pulseaudio = {
-      format = "{icon} {volume}%";
-      format-muted = "muted";
-      format-icons.default = [ "" "" "" ];
-      on-click = "pavucontrol";
-    };
-
-    network = {
-      format-wifi = "{essid} ({signalStrength}%)";
-      format-ethernet = "{ipaddr}";
-      format-disconnected = "offline";
-    };
-
-    cpu.format = "cpu {usage}%";
-    memory.format = "mem {percentage}%";
-  };
-
-  style = ''
-    * {
-      font-family: "JetBrainsMono Nerd Font", sans-serif;
-      font-size: 13px;
-      border: none;
-      border-radius: 0;
-    }
-
-    window#waybar {
-      background: rgba(20, 20, 25, 0.9);
-      color: #e0e0e0;
-    }
-
-    #workspaces button {
-      padding: 0 10px;
-      color: #888;
-      background: transparent;
-    }
-
-    #workspaces button.active {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    #workspaces button.urgent {
-      color: #ff5555;
-    }
-
-    #clock, #pulseaudio, #network, #cpu, #memory, #tray {
-      padding: 0 10px;
-    }
-  '';
-};
 
   programs.zen-browser = {
     enable = true;
@@ -137,6 +62,83 @@
     cursor = {
       no_hardware_cursors = true;
     };
+  };
+
+  programs.waybar = {
+    enable = true;
+
+    settings.main = {
+      layer = "top";
+      position = "top";
+      height = 30;
+      spacing = 8;
+
+      modules-left   = [ "hyprland/workspaces" "hyprland/window" ];
+      modules-center = [ "clock" ];
+      modules-right  = [ "pulseaudio" "network" "cpu" "memory" "tray" ];
+
+      "hyprland/workspaces" = {
+        all-outputs = false;          # each bar shows only its own monitor's workspaces
+        on-click = "activate";
+      };
+
+      "hyprland/window".max-length = 50;
+
+      clock = {
+        format = "{:%H:%M}";
+        format-alt = "{:%A, %d %B %Y}";
+        tooltip-format = "<tt>{calendar}</tt>";
+      };
+
+      pulseaudio = {
+        format = "{icon} {volume}%";
+        format-muted = "muted";
+        format-icons.default = [ "" "" "" ];
+        on-click = "pavucontrol";
+      };
+
+      network = {
+        format-wifi = "{essid} ({signalStrength}%)";
+        format-ethernet = "{ipaddr}";
+        format-disconnected = "offline";
+      };
+
+      cpu.format = "cpu {usage}%";
+      memory.format = "mem {percentage}%";
+    };
+
+    style = ''
+      * {
+        font-family: "JetBrainsMono Nerd Font", sans-serif;
+        font-size: 13px;
+        border: none;
+        border-radius: 0;
+      }
+
+      window#waybar {
+        background: rgba(20, 20, 25, 0.9);
+        color: #e0e0e0;
+      }
+
+      #workspaces button {
+        padding: 0 10px;
+        color: #888;
+        background: transparent;
+      }
+
+      #workspaces button.active {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      #workspaces button.urgent {
+        color: #ff5555;
+      }
+
+      #clock, #pulseaudio, #network, #cpu, #memory, #tray {
+        padding: 0 10px;
+      }
+    '';
   };
 
   home.file.".config/nvim".source =
