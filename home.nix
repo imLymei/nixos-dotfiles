@@ -37,7 +37,7 @@
   programs.bash = {
     enable = true;
     shellAliases = {
-      ff = "fastfetch";
+      ff = "clear && fastfetch";
       nixs = "sudo nixos-rebuild switch --flake ~/nixos-dotfiles#nixos";
       nixt = "sudo nixos-rebuild test --flake ~/nixos-dotfiles#nixos";
     };
