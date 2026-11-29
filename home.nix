@@ -3,7 +3,41 @@
   inputs,
   pkgs,
   ...
-}: {
+}: let
+  record-region = pkgs.writeShellApplication {
+    name = "record-region";
+    runtimeInputs = with pkgs; [wf-recorder slurp libnotify procps coreutils];
+    text = ''
+      # Toggle: stop if already recording
+      if pgrep -x wf-recorder > /dev/null; then
+        pkill -SIGINT -x wf-recorder
+        notify-send "Recording stopped" "Saved to ~/Videos"
+        exit 0
+      fi
+
+      mkdir -p "$HOME/Videos"
+      file="$HOME/Videos/rec_$(date +%Y-%m-%d_%H-%M-%S).mp4"
+
+      # Select region; exit quietly if cancelled with Escape
+      region=$(slurp) || exit 0
+
+      notify-send "Recording started" "Press Shift+Print to stop"
+      wf-recorder -g "$region" -f "$file"
+    '';
+  };
+
+  recording-status = pkgs.writeShellApplication {
+    name = "recording-status";
+    runtimeInputs = [pkgs.procps];
+    text = ''
+      if pgrep -x wf-recorder > /dev/null; then
+        echo '{"text": "  REC", "class": "recording", "tooltip": "Click to stop recording"}'
+      else
+        echo '{"text": ""}'
+      fi
+    '';
+  };
+in {
   imports = [
     inputs.zen-browser.homeModules.default
     inputs.omp.homeManagerModules.default
@@ -22,9 +56,13 @@
   home.username = "lymei";
   home.homeDirectory = "/home/lymei";
 
+  # user-specific software only — anything the *session* needs to come up
+  # (git, neovim, kitty, waybar, mako, wofi, hyprpaper, …) is declared in
+  # environment.systemPackages in configuration.nix instead
   home.packages = with pkgs; [
-    neovim
-    git
+    record-region
+    recording-status
+
     fastfetch
 
     zed-editor
@@ -34,7 +72,6 @@
     spotify
     playerctl
 
-    #nvim
     nil
     nixd
     alejandra
@@ -96,30 +133,7 @@
     };
   };
 
-  gtk = {
-    enable = true;
-    theme = {
-      name = "Adwaita-dark";
-      package = pkgs.gnome-themes-extra;
-    };
-  };
-
-  dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
-
-  home.pointerCursor = {
-    enable = true;
-    gtk.enable = true;
-    x11.enable = true;
-    package = pkgs.bibata-cursors;
-    name = "Bibata-Modern-Classic";
-    size = 24;
-  };
-
-  wayland.windowManager.hyprland.settings = {
-    cursor = {
-      no_hardware_cursors = true;
-    };
-  };
+  gtk.enable = true;
 
   programs.wofi = {
     enable = true;
@@ -139,68 +153,7 @@
       insensitive = true;
       allow_images = true;
       image_size = 20;
-      gtk_dark = true;
     };
-
-    style = ''
-      * {
-        font-family: "JetBrainsMono Nerd Font", sans-serif;
-        font-size: 13px;
-        border: none;
-        border-radius: 0;
-      }
-
-      window {
-        margin: 0px;
-        background-color: rgba(20, 20, 25, 0.9);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-      }
-
-      #input {
-        margin: 8px;
-        padding: 6px 10px;
-        color: #e0e0e0;
-        background-color: rgba(255, 255, 255, 0.05);
-      }
-
-      #input:focus {
-        outline: none;
-        background-color: rgba(255, 255, 255, 0.08);
-      }
-
-      #inner-box {
-        margin: 0px 8px 8px 8px;
-        background-color: transparent;
-      }
-
-      #outer-box {
-        margin: 0px;
-        background-color: transparent;
-      }
-
-      #scroll {
-        margin: 0px;
-      }
-
-      #text {
-        margin: 0px 8px;
-        color: #888888;
-      }
-
-      #entry {
-        padding: 6px 10px;
-        background-color: transparent;
-      }
-
-      #entry:selected {
-        background-color: rgba(255, 255, 255, 0.1);
-      }
-
-      #entry:selected #text {
-        color: #ffffff;
-        font-weight: normal;
-      }
-    '';
   };
 
   programs.waybar = {
@@ -219,6 +172,7 @@
         "custom/utatte-song"
       ];
       modules-right = [
+        "custom/recording"
         "tray"
         "custom/separator"
         "pulseaudio"
@@ -268,6 +222,13 @@
         min-length = 8;
       };
 
+      "custom/recording" = {
+        exec = "${recording-status}/bin/recording-status";
+        return-type = "json";
+        interval = 1;
+        on-click = "${record-region}/bin/record-region";
+      };
+
       "custom/gpu" = {
         exec = "nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits";
         format = "GPU {}%";
@@ -280,60 +241,33 @@
         tooltip = false;
       };
     };
-
-    style = ''
-      * {
-        font-family: "JetBrainsMono Nerd Font", sans-serif;
-        font-size: 12px;
-        border: none;
-        border-radius: 0;
-      }
-
-      window#waybar {
-        background: rgba(45, 38, 31, 0.8);
-        color: rgb(175, 142, 91);
-        border-bottom: 1px solid rgba(175, 142, 91, 0.3);;
-      }
-
-      tooltip {
-        background: rgba(45, 38, 31, 0.95);
-        color: rgb(175, 142, 91);
-        border: 1px solid rgba(175, 142, 91, 0.3);
-        border-radius: 4px;
-      }
-
-      tooltip label {
-        color: rgb(175, 142, 91);
-      }
-
-      #workspaces button {
-        padding: 0 10px;
-        color: #888;
-        background: transparent;
-      }
-
-      #workspaces button.active {
-        color: #fff;
-        background: rgba(255, 255, 255, 0.1);
-        box-shadow: inset 0 -3px rgba(175, 142, 91, 0.3);
-      }
-
-      #workspaces button.urgent {
-        color: #ff5555;
-      }
-
-      #clock, #pulseaudio, #network, #cpu, #memory, #tray {
-        padding: 0 10px;
-      }
-    '';
   };
 
   home.file.".config/nvim".source =
     config.lib.file.mkOutOfStoreSymlink "/home/lymei/nixos-dotfiles/config/nvim";
+  services.mako = {
+    enable = true;
+    settings = {
+      max-visible = 5;
+      layer = "overlay";
+      anchor = "bottom-right";
+      font = "JetBrainsMono Nerd Font 10";
+      width = 320;
+      border-size = 2;
+      border-radius = 10;
+      padding = 10;
+      margin = 10;
+    };
+  };
+
+  # whole-directory symlinks: every file lives in the repo's config/,
+  # ~/.config only holds links
   home.file.".config/hypr".source =
     config.lib.file.mkOutOfStoreSymlink "/home/lymei/nixos-dotfiles/config/hypr";
   home.file.".config/fastfetch".source =
-    config.lib.file.mkOutOfStoreSymlink "/home/lymei/nixos-dotfiles/config/fastfetch/";
+    config.lib.file.mkOutOfStoreSymlink "/home/lymei/nixos-dotfiles/config/fastfetch";
+
+  wayland.windowManager.hyprland.settings.cursor.no_hardware_cursors = true;
 
   home.stateVersion = "26.05";
 }

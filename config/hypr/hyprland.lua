@@ -25,7 +25,7 @@ hl.monitor({
 ---------------------
 
 local terminal = "kitty"
-local fileManager = "dolphin"
+local fileManager = "thunar"
 local menu = "wofi"
 
 -------------------
@@ -65,6 +65,22 @@ hl.env("HYPRCURSOR_SIZE", "24")
 -- hl.permission("/usr/(lib|libexec|lib64)/xdg-desktop-portal-hyprland", "screencopy", "allow")
 -- hl.permission("/usr/(bin|local/bin)/hyprpm", "plugin", "allow")
 
+----------------------
+---- PALETTE ------
+----------------------
+
+-- border colors live in colors.lua (palette mirrors theme.nix, keep in sync);
+-- the fallback keeps borders sane if colors.lua is missing
+local pal_ok, C =
+	pcall(dofile, (os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")) .. "/hypr/colors.lua")
+if not pal_ok then
+	C = {
+		active_border1 = "rgba(fe8019ee)",
+		active_border2 = "rgba(fb4934ee)",
+		inactive_border = "rgba(504945cc)",
+	}
+end
+
 -----------------------
 ---- LOOK AND FEEL ----
 -----------------------
@@ -75,11 +91,11 @@ hl.config({
 		gaps_in = 5,
 		gaps_out = 10,
 
-		border_size = 1,
+		border_size = 2,
 
 		col = {
-			active_border = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
-			inactive_border = "rgba(595959aa)",
+			active_border = { colors = { C.active_border1, C.active_border2 }, angle = 45 },
+			inactive_border = C.inactive_border,
 		},
 
 		-- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -255,6 +271,7 @@ hl.bind(mainMod .. "+ CTRL + K", hl.dsp.workspace.move({ monitor = "u" }))
 hl.bind(mainMod .. "+ CTRL + J", hl.dsp.workspace.move({ monitor = "d" }))
 
 hl.bind("Print", hl.dsp.exec_cmd([[grim -g "$(slurp)" - | wl-copy]]))
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd("record-region"))
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
