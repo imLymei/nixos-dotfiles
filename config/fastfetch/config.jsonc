@@ -1,21 +1,16 @@
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
   "logo": {
-    "type": "file",
+    "type": "file-raw",
     "source": "~/.config/fastfetch/bunny.txt",
-    "color": {
-      "1": "38;2;255;232;90",
-      "2": "38;2;206;178;232",
-      "3": "38;2;236;168;214",
-    },
-    "padding": { "top": 1, "left": 2, "right": 4 },
+    "padding": { "top": 2, "left": 2, "right": 4 },
   },
   "display": {
-    "separator": ": ",
+    "separator": "  ",
+    "key": { "width": 11 },
     "color": {
-      "keys": "38;2;236;168;214",
       "output": "38;2;206;178;232",
-      "separator": "38;2;200;196;210",
+      "separator": "38;2;120;104;160",
     },
   },
   "modules": [
@@ -23,34 +18,45 @@
       "type": "title",
       "color": {
         "user": "38;2;236;168;214",
-        "at": "38;2;200;196;210",
+        "at": "38;2;120;104;160",
         "host": "38;2;255;232;90",
       },
     },
-    { "type": "separator", "string": "-" },
-    "os",
-    "host",
-    "uptime",
-    "packages",
     "break",
-
-    "de",
-    "wm",
-    "wmtheme",
-    "theme",
-    "icons",
-    "font",
-    "cursor",
-    "terminal",
-    "terminalfont",
+    { "type": "os", "key": "{#38;2;255;232;90}✦ {#38;2;236;168;214}os" },
+    { "type": "host", "key": "{#38;2;255;232;90}✦ {#38;2;236;168;214}host" },
+    {
+      "type": "uptime",
+      "key": "{#38;2;255;232;90}✦ {#38;2;236;168;214}uptime",
+    },
+    {
+      "type": "disk",
+      "folders": "/",
+      "key": "{#38;2;255;232;90}✦ {#38;2;236;168;214}os age",
+      "format": "{days} days",
+    },
     "break",
-
-    "cpu",
-    "gpu",
-    "memory",
-    "disk",
+    { "type": "wm", "key": "{#38;2;255;232;90}✦ {#38;2;236;168;214}wm" },
+    {
+      "type": "terminal",
+      "key": "{#38;2;255;232;90}✦ {#38;2;236;168;214}term",
+    },
     "break",
-
-    "colors",
+    { "type": "cpu", "key": "{#38;2;255;232;90}✦ {#38;2;236;168;214}cpu" },
+    {
+      "type": "gpu",
+      "key": "{#38;2;255;232;90}✦ {#38;2;236;168;214}gpu",
+      "hideType": "integrated",
+      "format": "{vendor} {name}",
+    },
+    {
+      "type": "memory",
+      "key": "{#38;2;255;232;90}✦ {#38;2;236;168;214}memory",
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "{#38;2;255;232;90}✦ {#38;2;236;168;214}✦ {#38;2;206;178;232}✦ {#38;2;170;144;208}✦ {#38;2;132;108;180}✦",
+    },
   ],
 }

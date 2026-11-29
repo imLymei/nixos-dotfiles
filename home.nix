@@ -52,6 +52,9 @@
         exec start-hyprland
       fi
     '';
+    initExtra = ''
+      ff
+    '';
   };
 
   programs.kitty = {

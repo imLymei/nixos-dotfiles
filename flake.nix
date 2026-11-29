@@ -11,9 +11,16 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     luarocks.url = "github:nix-community/luarocks-nix";
+    strata-nix.url = "github:Yunor743/strata.nix";
   };
-  
-  outputs = { self, nixpkgs, home-manager, ... }@inputs: {
+
+  outputs = {
+    self,
+    nixpkgs,
+    strata-nix,
+    home-manager,
+    ...
+  } @ inputs: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
@@ -23,10 +30,15 @@
           home-manager = {
             useGlobalPkgs = true;
             useUserPackages = true;
-            extraSpecialArgs = { inherit inputs; };
+            extraSpecialArgs = {inherit inputs;};
             users.lymei = import ./home.nix;
             backupFileExtension = "backup";
           };
+        }
+
+        strata-nix.nixosModules.default
+        {
+          services.strata.enable = false;
         }
       ];
     };

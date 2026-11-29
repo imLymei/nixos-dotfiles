@@ -1,19 +1,17 @@
-{ config, pkgs, ... }:
-
 {
-  imports =
-    [
-      ./hardware-configuration.nix
-    ];
-
+  config,
+  pkgs,
+  ...
+}: {
+  imports = [
+    ./hardware-configuration.nix
+  ];
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-
   nix.settings.experimental-features = ["nix-command" "flakes"];
   programs.nix-ld.enable = true;
-
 
   networking.hostName = "nixos"; # Define your hostname.
   networking.networkmanager.enable = true;
@@ -29,7 +27,6 @@
   };
 
   time.timeZone = "America/Sao_Paulo";
-
 
   hardware.graphics = {
     enable = true;
@@ -47,20 +44,31 @@
 
   services.getty.autologinUser = "lymei";
 
-
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
   };
 
-
   users.users.lymei = {
     isNormalUser = true;
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = ["networkmanager" "wheel"];
   };
 
   nixpkgs.config.allowUnfree = true;
 
+  services.strata = {
+    enable = false;
+    family = "qwen";
+    model = "IQ3_S";
+    context = 131072;
+    host = "127.0.0.1";
+    port = 8080;
+    sampling = {
+      temperature = 1.0;
+      top_p = 0.95;
+      top_k = 20;
+    };
+  };
 
   environment.systemPackages = with pkgs; [
     git
@@ -79,11 +87,9 @@
     tree-sitter
   ];
 
-
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
   ];
-
 
   # NixOS base version - DO NOT CHANGE
   system.stateVersion = "26.05";
