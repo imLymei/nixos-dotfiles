@@ -20,6 +20,7 @@
     steam
     deadlock-mod-manager
     spotify
+    playerctl
 
     #nvim
     nil
@@ -109,7 +110,7 @@
 
       modules-left = ["hyprland/workspaces" "hyprland/window"];
       modules-center = ["clock"];
-      modules-right = ["pulseaudio" "network" "cpu" "memory" "custom/gpu" "tray"];
+      modules-right = ["custom/media" "pulseaudio" "network" "cpu" "memory" "custom/gpu" "tray"];
 
       "hyprland/workspaces" = {
         all-outputs = false; # each bar shows only its own monitor's workspaces
@@ -132,18 +133,36 @@
       };
 
       network = {
-        format-wifi = "{essid} ({signalStrength}%)";
-        format-ethernet = "{ipaddr}";
+        format-wifi = "online (WIFI)";
+        format-ethernet = "online";
         format-disconnected = "offline";
       };
 
-      cpu.format = "cpu {usage}%";
-      memory.format = "mem {percentage}%";
+      cpu = {
+        format = "cpu {usage}%";
+        min-length = 8;
+      };
+
+      memory = {
+        format = "mem {percentage}%";
+        min-length = 8;
+      };
 
       "custom/gpu" = {
         exec = "nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits";
         format = "GPU {}%";
         interval = 2;
+        min-length = 8;
+      };
+
+      "custom/media" = {
+        format = "{}";
+        max-length = 45;
+        escape = true;
+        exec = "${pkgs.playerctl}/bin/playerctl --follow metadata --format '{{ status }}: {{ artist }} - {{ title }}' 2>/dev/null";
+        on-click = "${pkgs.playerctl}/bin/playerctl play-pause";
+        on-scroll-up = "${pkgs.playerctl}/bin/playerctl next";
+        on-scroll-down = "${pkgs.playerctl}/bin/playerctl previous";
       };
     };
 

@@ -88,7 +88,7 @@
     kitty
     waybar
     hyprpaper
-    hyprlauncher
+    wofi
     firefox
     pavucontrol
     pamixer
