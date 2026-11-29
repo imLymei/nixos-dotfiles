@@ -72,6 +72,7 @@
     slurp
     wl-clipboard
     tree-sitter
+    btop
   ];
 
   fonts.packages = with pkgs; [
