@@ -15,6 +15,7 @@
     luarocks.url = "github:nix-community/luarocks-nix";
     artcraft.url = "github:ipeglin/artcraft-nix";
     omp.url = "github:can1357/oh-my-pi";
+    utatte.url = "github:imLymei/utatte";
   };
 
   outputs = {
@@ -33,7 +34,9 @@
             useGlobalPkgs = true;
             useUserPackages = true;
             extraSpecialArgs = {inherit inputs;};
-            users.lymei = import ./home.nix;
+            users.lymei.imports = [
+              ./home.nix
+            ];
             backupFileExtension = "backup";
           };
         }

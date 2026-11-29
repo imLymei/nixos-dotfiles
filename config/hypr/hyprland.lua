@@ -2,8 +2,8 @@
 ---- MONITORS ----
 ------------------
 
-local main = "DP-5"
-local secondary = "DP-4"
+local main = "DP-2"
+local secondary = "DP-1"
 
 hl.monitor({
 	output = main,

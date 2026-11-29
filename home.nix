@@ -7,7 +7,14 @@
   imports = [
     inputs.zen-browser.homeModules.default
     inputs.omp.homeManagerModules.default
+    inputs.utatte.homeManagerModules.default
   ];
+
+  utatte = {
+    enable = true;
+    # Dev mode
+    srcDir = "/home/lymei/projects/utatte";
+  };
 
   home.username = "lymei";
   home.homeDirectory = "/home/lymei";
@@ -198,18 +205,30 @@
       layer = "top";
       position = "top";
       height = 30;
-      spacing = 8;
+      spacing = 4;
 
       modules-left = ["hyprland/workspaces" "hyprland/window"];
-      modules-center = ["clock"];
-      modules-right = ["custom/media" "pulseaudio" "network" "cpu" "memory" "custom/gpu" "tray"];
+      modules-center = [
+        "custom/utatte-author"
+        "custom/utatte-lyrics"
+        "custom/utatte-song"
+      ];
+      modules-right = [
+        "clock"
+        "pulseaudio"
+        "network"
+        "cpu"
+        "memory"
+        "custom/gpu"
+        "tray"
+      ];
 
       "hyprland/workspaces" = {
         all-outputs = false; # each bar shows only its own monitor's workspaces
         on-click = "activate";
       };
 
-      "hyprland/window".max-length = 50;
+      "hyprland/window".max-length = 30;
 
       clock = {
         format = "{:%H:%M}";
@@ -246,22 +265,12 @@
         interval = 2;
         min-length = 8;
       };
-
-      "custom/media" = {
-        format = "{}";
-        max-length = 45;
-        escape = true;
-        exec = "${pkgs.playerctl}/bin/playerctl --follow metadata --format '{{ status }}: {{ artist }} - {{ title }}' 2>/dev/null";
-        on-click = "${pkgs.playerctl}/bin/playerctl play-pause";
-        on-scroll-up = "${pkgs.playerctl}/bin/playerctl next";
-        on-scroll-down = "${pkgs.playerctl}/bin/playerctl previous";
-      };
     };
 
     style = ''
       * {
         font-family: "JetBrainsMono Nerd Font", sans-serif;
-        font-size: 13px;
+        font-size: 12px;
         border: none;
         border-radius: 0;
       }
