@@ -8,6 +8,7 @@
     inputs.zen-browser.homeModules.default
     inputs.omp.homeManagerModules.default
     inputs.utatte.homeManagerModules.default
+    ./theme.nix
   ];
 
   utatte = {
@@ -66,6 +67,7 @@
       ff = "clear && fastfetch";
       nixs = "sudo nixos-rebuild switch --flake ~/nixos-dotfiles#nixos";
       nixt = "sudo nixos-rebuild test --flake ~/nixos-dotfiles#nixos";
+      nixu = "sudo nixos-rebuild switch --flake ~/nixos-dotfiles#nixos --upgrade";
     };
     profileExtra = ''
       if [ -z "$WAYLAND_DISPLAY" ] && [ "$XDG_VTNR" = 1 ]; then
@@ -208,22 +210,23 @@
       layer = "top";
       position = "top";
       height = 30;
-      spacing = 4;
+      spacing = 0;
 
-      modules-left = ["hyprland/workspaces" "hyprland/window"];
+      modules-left = ["hyprland/workspaces"];
       modules-center = [
         "custom/utatte-author"
         "custom/utatte-lyrics"
         "custom/utatte-song"
       ];
       modules-right = [
-        "clock"
+        "tray"
+        "custom/separator"
         "pulseaudio"
-        "network"
-        "cpu"
         "memory"
         "custom/gpu"
-        "tray"
+        "custom/separator"
+        "network"
+        "clock"
       ];
 
       "hyprland/workspaces" = {
@@ -241,8 +244,10 @@
 
       pulseaudio = {
         format = "{icon} {volume}%";
-        format-muted = "muted";
-        format-icons.default = ["" "" ""];
+        format-muted = "󰝟 muted";
+        format-icons = {
+          default = ["󰕿" "󰖀" "󰕾"];
+        };
         on-click = "pavucontrol";
       };
 
@@ -250,6 +255,7 @@
         format-wifi = "online (WIFI)";
         format-ethernet = "online";
         format-disconnected = "offline";
+        tooltip-format = "{ifname}: {ipaddr}";
       };
 
       cpu = {
@@ -268,6 +274,11 @@
         interval = 2;
         min-length = 8;
       };
+
+      "custom/separator" = {
+        format = "│";
+        tooltip = false;
+      };
     };
 
     style = ''
@@ -279,8 +290,20 @@
       }
 
       window#waybar {
-        background: rgba(20, 20, 25, 0.9);
-        color: #e0e0e0;
+        background: rgba(45, 38, 31, 0.8);
+        color: rgb(175, 142, 91);
+        border-bottom: 1px solid rgba(175, 142, 91, 0.3);;
+      }
+
+      tooltip {
+        background: rgba(45, 38, 31, 0.95);
+        color: rgb(175, 142, 91);
+        border: 1px solid rgba(175, 142, 91, 0.3);
+        border-radius: 4px;
+      }
+
+      tooltip label {
+        color: rgb(175, 142, 91);
       }
 
       #workspaces button {
@@ -292,6 +315,7 @@
       #workspaces button.active {
         color: #fff;
         background: rgba(255, 255, 255, 0.1);
+        box-shadow: inset 0 -3px rgba(175, 142, 91, 0.3);
       }
 
       #workspaces button.urgent {
