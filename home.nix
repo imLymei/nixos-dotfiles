@@ -12,8 +12,10 @@
 
   utatte = {
     enable = true;
-    # Dev mode
-    srcDir = "/home/lymei/projects/utatte";
+    # dev mode: symlink the scripts from the checkout, edits take effect on
+    # a waybar restart with no rebuild; dropping this line silently falls
+    # back to the frozen github input revision
+    # srcDir = "/home/lymei/projects/utatte";
   };
 
   home.username = "lymei";
@@ -33,6 +35,7 @@
 
     #nvim
     nil
+    nixd
     alejandra
     nodejs
     gcc

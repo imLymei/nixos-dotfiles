@@ -486,11 +486,11 @@
         "nixpkgs": "nixpkgs_5"
       },
       "locked": {
-        "lastModified": 1795951641,
-        "narHash": "sha256-qdLySG/64oFgnppee+Ud2WaCTaVljuxe41E/kkbZeBQ=",
+        "lastModified": 1795981601,
+        "narHash": "sha256-I3XMxPcZ+XMComHm0QiDHr2lWjJ7O9N1iNGSVpdmRQU=",
         "owner": "imLymei",
         "repo": "utatte",
-        "rev": "452378d76b67131c19fbf33d5381cc593de4d880",
+        "rev": "ce6499c29978d61c7d17f449505f0f5d98a7a862",
         "type": "github"
       },
       "original": {
