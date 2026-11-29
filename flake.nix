@@ -38,7 +38,7 @@
 
         strata-nix.nixosModules.default
         {
-          services.strata.enable = false;
+          services.strata.enable = true;
         }
       ];
     };

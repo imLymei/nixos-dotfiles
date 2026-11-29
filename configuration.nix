@@ -57,7 +57,7 @@
   nixpkgs.config.allowUnfree = true;
 
   services.strata = {
-    enable = false;
+    enable = true;
     family = "qwen";
     model = "IQ3_S";
     context = 131072;
@@ -67,6 +67,18 @@
       temperature = 1.0;
       top_p = 0.95;
       top_k = 20;
+    };
+  };
+
+  systemd.services.stop-strata-on-boot = {
+    description = "Stop Strata automatically on boot";
+
+    after = ["strata.service"];
+    wantedBy = ["multi-user.target"];
+
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.systemd}/bin/systemctl stop strata.service";
     };
   };
 

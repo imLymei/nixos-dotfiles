@@ -18,6 +18,9 @@
     zed-editor
     discord
     steam
+    deadlock-mod-manager
+    godot_4_7
+    spotify
 
     #nvim
     nil
