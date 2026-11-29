@@ -201,23 +201,6 @@
         "type": "github"
       }
     },
-    "llama-pinned": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1789891691,
-        "narHash": "sha256-SRGoXa+4ACBCB3eaG9XFYhMN1i0FyPEy9Rrer+dFGYI=",
-        "owner": "ggml-org",
-        "repo": "llama.cpp",
-        "rev": "3cf03257f219afbe7334045ff7c6a06ac68c627d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ggml-org",
-        "repo": "llama.cpp",
-        "rev": "3cf03257f219afbe7334045ff7c6a06ac68c627d",
-        "type": "github"
-      }
-    },
     "luarocks": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -337,22 +320,6 @@
         "type": "github"
       }
     },
-    "nixpkgs_5": {
-      "locked": {
-        "lastModified": 1790578696,
-        "narHash": "sha256-ZoxIApko70jCdbH3l20HWXOBaT2HZd87orzd2yJ9dVE=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "omp": {
       "inputs": {
         "bun2nix": "bun2nix",
@@ -384,7 +351,6 @@
         "luarocks": "luarocks",
         "nixpkgs": "nixpkgs_3",
         "omp": "omp",
-        "strata-nix": "strata-nix",
         "zen-browser": "zen-browser"
       }
     },
@@ -406,43 +372,6 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "type": "github"
-      }
-    },
-    "strata": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1791636577,
-        "narHash": "sha256-FPwm4cuGTFiXgWkK5eTcfD9VIrH/OnVZiG6ToQFOfMQ=",
-        "owner": "Niko1221",
-        "repo": "Strata",
-        "rev": "61b3fb5dd3f1e8ec09cf7e4e05208bc6d3c46406",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Niko1221",
-        "ref": "main",
-        "repo": "Strata",
-        "type": "github"
-      }
-    },
-    "strata-nix": {
-      "inputs": {
-        "llama-pinned": "llama-pinned",
-        "nixpkgs": "nixpkgs_5",
-        "strata": "strata"
-      },
-      "locked": {
-        "lastModified": 1794342743,
-        "narHash": "sha256-R5wbp12UoYreoW7vyp+O9YLBhQzhXlrJd91fdJiXqN8=",
-        "owner": "Yunor743",
-        "repo": "strata.nix",
-        "rev": "8f3ff2ae382254a88af881ec2656c7008893d943",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Yunor743",
-        "repo": "strata.nix",
         "type": "github"
       }
     },
