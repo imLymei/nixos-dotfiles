@@ -13,14 +13,13 @@
     };
 
     luarocks.url = "github:nix-community/luarocks-nix";
-    strata-nix.url = "github:Yunor743/strata.nix";
     artcraft.url = "github:ipeglin/artcraft-nix";
+    omp.url = "github:can1357/oh-my-pi";
   };
 
   outputs = {
     self,
     nixpkgs,
-    strata-nix,
     home-manager,
     ...
   } @ inputs: {
@@ -37,11 +36,6 @@
             users.lymei = import ./home.nix;
             backupFileExtension = "backup";
           };
-        }
-
-        strata-nix.nixosModules.default
-        {
-          services.strata.enable = true;
         }
 
         inputs.artcraft.nixosModules.default

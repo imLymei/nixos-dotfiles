@@ -5,8 +5,10 @@
   ...
 }: {
   imports = [
-    inputs.zen-browser.homeModules.default # (or .twilight / .beta depending on your flake)
+    inputs.zen-browser.homeModules.default
+    inputs.omp.homeManagerModules.default
   ];
+
   home.username = "lymei";
   home.homeDirectory = "/home/lymei";
 
@@ -43,6 +45,11 @@
     setAsDefaultBrowser = true;
   };
 
+  programs.omp = {
+    enable = true;
+    settings.startup.quiet = true;
+  };
+
   programs.bash = {
     enable = true;
     shellAliases = {
@@ -56,9 +63,12 @@
       fi
     '';
     initExtra = ''
+      export PATH="/home/lymei/.local/bin:$PATH"
       ff
     '';
   };
+
+  home.sessionPath = ["$HOME/.local/bin/"];
 
   programs.kitty = {
     enable = true;
@@ -97,6 +107,88 @@
     cursor = {
       no_hardware_cursors = true;
     };
+  };
+
+  programs.wofi = {
+    enable = true;
+
+    settings = {
+      width = 500;
+      height = 350;
+      location = "center";
+      show = "drun";
+      prompt = "Search...";
+      filter_rate = 100;
+      allow_markup = true;
+      no_actions = true;
+      halign = "fill";
+      orientation = "vertical";
+      content_halign = "fill";
+      insensitive = true;
+      allow_images = true;
+      image_size = 20;
+      gtk_dark = true;
+    };
+
+    style = ''
+      * {
+        font-family: "JetBrainsMono Nerd Font", sans-serif;
+        font-size: 13px;
+        border: none;
+        border-radius: 0;
+      }
+
+      window {
+        margin: 0px;
+        background-color: rgba(20, 20, 25, 0.9);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      #input {
+        margin: 8px;
+        padding: 6px 10px;
+        color: #e0e0e0;
+        background-color: rgba(255, 255, 255, 0.05);
+      }
+
+      #input:focus {
+        outline: none;
+        background-color: rgba(255, 255, 255, 0.08);
+      }
+
+      #inner-box {
+        margin: 0px 8px 8px 8px;
+        background-color: transparent;
+      }
+
+      #outer-box {
+        margin: 0px;
+        background-color: transparent;
+      }
+
+      #scroll {
+        margin: 0px;
+      }
+
+      #text {
+        margin: 0px 8px;
+        color: #888888;
+      }
+
+      #entry {
+        padding: 6px 10px;
+        background-color: transparent;
+      }
+
+      #entry:selected {
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+
+      #entry:selected #text {
+        color: #ffffff;
+        font-weight: normal;
+      }
+    '';
   };
 
   programs.waybar = {

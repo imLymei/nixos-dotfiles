@@ -12,6 +12,7 @@
 
   nix.settings.experimental-features = ["nix-command" "flakes"];
   programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = [config.hardware.nvidia.package];
 
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
@@ -55,32 +56,6 @@
   };
 
   nixpkgs.config.allowUnfree = true;
-
-  services.strata = {
-    enable = true;
-    family = "qwen";
-    model = "IQ3_S";
-    context = 131072;
-    host = "127.0.0.1";
-    port = 8080;
-    sampling = {
-      temperature = 1.0;
-      top_p = 0.95;
-      top_k = 20;
-    };
-  };
-
-  systemd.services.stop-strata-on-boot = {
-    description = "Stop Strata automatically on boot";
-
-    after = ["strata.service"];
-    wantedBy = ["multi-user.target"];
-
-    serviceConfig = {
-      Type = "oneshot";
-      ExecStart = "${pkgs.systemd}/bin/systemctl stop strata.service";
-    };
-  };
 
   environment.systemPackages = with pkgs; [
     git
