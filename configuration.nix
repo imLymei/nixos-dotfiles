@@ -60,6 +60,7 @@
   environment.systemPackages = with pkgs; [
     git
     neovim
+    mako
     kitty
     waybar
     hyprpaper
