@@ -19,7 +19,6 @@
     discord
     steam
     deadlock-mod-manager
-    godot_4_7
     spotify
 
     #nvim
@@ -69,7 +68,7 @@
 
   programs.git = {
     enable = true;
-    extraConfig = {
+    settings = {
       core.editor = "nvim";
     };
   };
@@ -85,6 +84,7 @@
   dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
 
   home.pointerCursor = {
+    enable = true;
     gtk.enable = true;
     x11.enable = true;
     package = pkgs.bibata-cursors;
