@@ -1,0 +1,4 @@
+# home-manager backups of replaced files
+*.backup
+
+__pycache__/
