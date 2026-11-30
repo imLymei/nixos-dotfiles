@@ -137,6 +137,11 @@ hl.config({
 	animations = {
 		enabled = true,
 	},
+
+	misc = {
+		mouse_move_enables_dpms = true,
+		key_press_enables_dpms = true,
+	},
 })
 
 -- Default curves and animations, see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Animations/
