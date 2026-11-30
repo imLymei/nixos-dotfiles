@@ -46,7 +46,10 @@
         {
           programs.artcraft = {
             enable = true;
-            apps = ["photocraft"];
+            apps = [
+              "photocraft"
+              "filmcraft"
+            ];
           };
         }
       ];

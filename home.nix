@@ -6,7 +6,7 @@
 }: let
   record-region = pkgs.writeShellApplication {
     name = "record-region";
-    runtimeInputs = with pkgs; [wf-recorder slurp libnotify procps coreutils];
+    runtimeInputs = with pkgs; [wf-recorder slurp libnotify procps coreutils pulseaudio];
     text = ''
       # Toggle: stop if already recording
       if pgrep -x wf-recorder > /dev/null; then
@@ -21,8 +21,11 @@
       # Select region; exit quietly if cancelled with Escape
       region=$(slurp) || exit 0
 
+      # Desktop audio = monitor of the current default output
+      sink=$(pactl get-default-sink)
+
       notify-send "Recording started" "Press Shift+Print to stop"
-      wf-recorder -g "$region" -f "$file"
+      wf-recorder --audio="$sink.monitor" -g "$region" -f "$file"
     '';
   };
 
@@ -86,6 +89,8 @@ in {
     # a waybar restart with no rebuild; dropping this line silently falls
     # back to the frozen github input revision
     # srcDir = "/home/lymei/projects/utatte";
+
+    pollInterval = 0.2;
   };
 
   programs.zen-browser = {

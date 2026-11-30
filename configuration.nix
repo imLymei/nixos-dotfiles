@@ -137,9 +137,9 @@
     # Fast startup defaults
     profile=fast
 
-    # Auto-profile triggered whenever opening a static image
-
+    [image]
     profile-cond=p["current-tracks/video/image"] == true
+    profile-restore=copy
     image-display-duration=inf
     audio=no
     osc=no
