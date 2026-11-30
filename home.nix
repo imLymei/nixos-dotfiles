@@ -114,7 +114,10 @@ in {
       ff = "clear && fastfetch";
       nixs = "sudo nixos-rebuild switch --flake ~/nixos-dotfiles#nixos";
       nixt = "sudo nixos-rebuild test --flake ~/nixos-dotfiles#nixos";
-      nixu = "sudo nixos-rebuild switch --flake ~/nixos-dotfiles#nixos --upgrade";
+      nixu = ''
+        nix flake update --flake ~/nixos-dotfiles/ \
+        && sudo nixos-rebuild switch --flake ~/nixos-dotfiles#nixos
+      '';
     };
     initExtra = ''
       export PATH="/home/lymei/.local/bin:$PATH"

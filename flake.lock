@@ -401,11 +401,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1795937316,
-        "narHash": "sha256-xqvIgtlCJ7INAKgbWACE2Y+6rIr/Xbd+IG6gLTrHeoE=",
+        "lastModified": 1796066764,
+        "narHash": "sha256-nJRjQNlnQdSZ13v2NEtHwYsfw5rkuollPBBM6OmXOV0=",
         "owner": "can1357",
         "repo": "oh-my-pi",
-        "rev": "c1d4e56d48b49a88e1fc093845e50067fe88ba55",
+        "rev": "e69e49b8ef78e8f1d00256c78196fdff76c123b1",
         "type": "github"
       },
       "original": {
