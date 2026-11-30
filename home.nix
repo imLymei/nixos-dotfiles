@@ -45,14 +45,6 @@ in {
     ./theme.nix
   ];
 
-  utatte = {
-    enable = true;
-    # dev mode: symlink the scripts from the checkout, edits take effect on
-    # a waybar restart with no rebuild; dropping this line silently falls
-    # back to the frozen github input revision
-    # srcDir = "/home/lymei/projects/utatte";
-  };
-
   home.username = "lymei";
   home.homeDirectory = "/home/lymei";
 
@@ -68,7 +60,7 @@ in {
     zed-editor
     discord
     steam
-    deadlock-mod-manager
+    inputs.deadlock-mod-manager.packages.${pkgs.stdenv.hostPlatform.system}.nightly
     spotify
     playerctl
 
@@ -87,6 +79,14 @@ in {
     trash-cli
     fzf
   ];
+
+  utatte = {
+    enable = true;
+    # dev mode: symlink the scripts from the checkout, edits take effect on
+    # a waybar restart with no rebuild; dropping this line silently falls
+    # back to the frozen github input revision
+    # srcDir = "/home/lymei/projects/utatte";
+  };
 
   programs.zen-browser = {
     enable = true;
@@ -111,11 +111,6 @@ in {
       nixt = "sudo nixos-rebuild test --flake ~/nixos-dotfiles#nixos";
       nixu = "sudo nixos-rebuild switch --flake ~/nixos-dotfiles#nixos --upgrade";
     };
-    profileExtra = ''
-      if [ -z "$WAYLAND_DISPLAY" ] && [ "$XDG_VTNR" = 1 ]; then
-        exec start-hyprland
-      fi
-    '';
     initExtra = ''
       export PATH="/home/lymei/.local/bin:$PATH"
       ff

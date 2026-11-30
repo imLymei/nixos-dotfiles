@@ -86,6 +86,59 @@
     };
 
   fontDecl = "font-family: \"JetBrainsMono Nerd Font\", sans-serif;";
+  hl = hex: "rgb(${lib.removePrefix "#" hex})";
+
+  hyprlockConf = pkgs.writeText "hyprlock.conf" ''
+    general {
+      hide_cursor = true
+    }
+
+    background {
+      monitor =
+      path = ${./config/hypr/WallpaperTwo.png}
+      blur_passes = 2
+      blur_size = 4
+      brightness = 0.6
+    }
+
+    label {
+      monitor =
+      text = $TIME
+      color = ${hl c.fg}
+      font_size = 90
+      font_family = JetBrainsMono Nerd Font
+      position = 0, 140
+      halign = center
+      valign = center
+    }
+
+    input-field {
+      monitor =
+      size = 320, 50
+      outline_thickness = 2
+      dots_size = 0.25
+      dots_spacing = 0.3
+      rounding = 10
+      outer_color = ${hl c.accent}
+      inner_color = ${hl c.surface}
+      font_color = ${hl c.fg}
+      check_color = ${hl c.yellowBright}
+      fail_color = ${hl c.redBright}
+      fade_on_empty = false
+      placeholder_text = Password
+      position = 0, -40
+      halign = center
+      valign = center
+    }
+  '';
+
+  lockScreen = pkgs.writeShellApplication {
+    name = "lock-screen";
+    runtimeInputs = [pkgs.hyprlock];
+    text = ''
+      exec hyprlock --config ${hyprlockConf}
+    '';
+  };
 in {
   # the palette is exported so home.nix and the generated configs read it
   # from here and nowhere else
@@ -309,6 +362,11 @@ in {
         font-weight: normal;
       }
     '';
+
+    # ---------------------------------------------------------------------------
+    # hyprloock command and configurations
+    # ---------------------------------------------------------------------------
+    home.packages = [lockScreen];
 
     # ---------------------------------------------------------------------------
     # mako (notification daemon) — colors; behavior lives in home.nix

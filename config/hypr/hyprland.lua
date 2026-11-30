@@ -35,7 +35,9 @@ local menu = "wofi"
 hl.on("hyprland.start", function()
 	hl.dispatch(hl.dsp.focus({ monitor = main }))
 	hl.exec_cmd("hyprctl setcursor Bibata-Modern-Classic 24")
-	hl.exec_cmd("waybar & hyprpaper")
+	hl.exec_cmd("hyprpaper")
+	hl.exec_cmd("waybar")
+	hl.exec_cmd("hypridle")
 end)
 
 -------------------------------
@@ -247,6 +249,7 @@ hl.bind(
 	mainMod .. " + M",
 	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")
 )
+hl.bind(mainMod .. " + ALT + L", hl.dsp.exec_cmd("loginctl lock-session"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))

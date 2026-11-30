@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }: {
@@ -56,7 +57,20 @@
     package = config.boot.kernelPackages.nvidiaPackages.latest;
   };
 
-  services.getty.autologinUser = "lymei";
+  services.greetd.settings.default_session.command = let
+    greeterHyprConf = pkgs.writeText "greetd-hyprland.conf" ''
+      monitor = DP-1, disable
+      monitor = DP-2, preferred, auto, 1
+
+      misc {
+        disable_hyprland_logo = true
+        disable_splash_rendering = true
+      }
+
+      exec-once = ${pkgs.regreet}/bin/regreet; ${pkgs.hyprland}/bin/hyprctl dispatch exit
+    '';
+  in
+    lib.mkForce "${pkgs.hyprland}/bin/start-hyprland -- --config ${greeterHyprConf}";
 
   nixpkgs.config.allowUnfree = true;
 
@@ -70,13 +84,13 @@
     kitty
     waybar
     hyprpaper
+    hypridle
     wofi
     mako
     mpv
     firefox
     pavucontrol
     pamixer
-    thunar
     grim
     slurp
     wl-clipboard
@@ -88,10 +102,6 @@
     enable = true;
     defaultApplications = {
       "inode/directory" = "thunar.desktop";
-
-      "video/*" = "mvp.desktop";
-      "audio/*" = "mvp.desktop";
-      "image/*" = "mvp.desktop";
 
       # Video
       "video/mp4" = "mpv.desktop";
@@ -136,8 +146,74 @@
     video-sync=desync
   '';
 
+  programs.regreet = {
+    enable = true;
+
+    theme = {
+      name = "adw-gtk3-dark";
+      package = pkgs.adw-gtk3;
+    };
+    iconTheme = {
+      name = "Papirus-Dark";
+      package = pkgs.papirus-icon-theme;
+    };
+    cursorTheme = {
+      name = "Bibata-Modern-Classic";
+      package = pkgs.bibata-cursors;
+    };
+    font = {
+      name = "JetBrainsMono Nerd Font";
+      size = 13;
+      package = pkgs.nerd-fonts.jetbrains-mono;
+    };
+
+    extraCss = ''
+      window {
+        background-color: #1d2021;
+        color: #ebdbb2;
+      }
+
+      entry {
+        background-color: #3c3836;
+        color: #ebdbb2;
+        border: 1px solid #504945;
+        border-radius: 6px;
+      }
+
+      entry:focus {
+        border-color: #fe8019;
+      }
+
+      button {
+        background-color: #3c3836;
+        color: #ebdbb2;
+        border: 1px solid #504945;
+        border-radius: 6px;
+      }
+
+      button:hover {
+        background-color: #504945;
+      }
+
+      button.suggested-action {
+        background-color: #fe8019;
+        color: #1d2021;
+      }
+    '';
+
+    settings = {
+      background = {
+        path = "${./config/hypr/WallpaperTwo.png}";
+        fit = "Cover";
+      };
+      GTK.application_prefer_dark_theme = true;
+    };
+  };
+
   programs.thunar = {
-    plugins = with pkgs.xfce; [
+    enable = true;
+
+    plugins = with pkgs; [
       thunar-archive-plugin
       thunar-volman
     ];
@@ -146,6 +222,15 @@
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
+  };
+
+  programs.hyprlock.enable = true;
+
+  nix.settings = {
+    extra-substituters = ["https://deadlock-mod-manager.cachix.org"];
+    extra-trusted-public-keys = [
+      "deadlock-mod-manager.cachix.org-1:wUjtzL6yN2i9zTq1YrXHBr0mx3LP7tBGsosk3N+/A/M="
+    ];
   };
 
   users.users.lymei = {

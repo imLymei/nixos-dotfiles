@@ -16,6 +16,7 @@
     artcraft.url = "github:ipeglin/artcraft-nix";
     omp.url = "github:can1357/oh-my-pi";
     utatte.url = "github:imLymei/utatte";
+    deadlock-mod-manager.url = "github:deadlock-mod-manager/deadlock-mod-manager";
   };
 
   outputs = {
