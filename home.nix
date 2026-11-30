@@ -98,6 +98,11 @@ in {
     settings.startup.quiet = true;
   };
 
+  programs.kitty = {
+    enable = true;
+    settings.background_opacity = "0.75";
+  };
+
   programs.bash = {
     enable = true;
     shellAliases = {
@@ -118,13 +123,6 @@ in {
   };
 
   home.sessionPath = ["$HOME/.local/bin/"];
-
-  programs.kitty = {
-    enable = true;
-    settings = {
-      background_opacity = "0.5";
-    };
-  };
 
   programs.git = {
     enable = true;
