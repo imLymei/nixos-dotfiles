@@ -225,6 +225,7 @@
   };
 
   programs.hyprlock.enable = true;
+  programs.dconf.enable = true;
 
   nix.settings = {
     extra-substituters = ["https://deadlock-mod-manager.cachix.org"];

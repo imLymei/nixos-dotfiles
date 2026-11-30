@@ -81,6 +81,7 @@
       wsHover = rgba c.fg 0.08;
       wsActive = rgba c.accent 0.12;
       wofiBg = rgba c.bg 0.95;
+      wofiBorder = rgba c.accent 0.95;
       wofiInput = rgba c.fg 0.06;
       wofiInputFocus = rgba c.fg 0.1;
     };
@@ -139,6 +140,44 @@
       exec hyprlock --config ${hyprlockConf}
     '';
   };
+
+  gtkColors = ''
+    @define-color accent_bg_color ${c.accent};
+    @define-color accent_fg_color ${c.bg};
+    @define-color accent_color ${c.accent};
+
+    @define-color window_bg_color ${c.bg};
+    @define-color window_fg_color ${c.fg};
+    @define-color view_bg_color ${c.surface};
+    @define-color view_fg_color ${c.fg};
+    @define-color headerbar_bg_color ${c.surface};
+    @define-color headerbar_fg_color ${c.fg};
+    @define-color headerbar_border_color ${c.border};
+    @define-color card_bg_color ${c.surface};
+    @define-color card_fg_color ${c.fg};
+    @define-color popover_bg_color ${c.surfaceAlt};
+    @define-color popover_fg_color ${c.fg};
+    @define-color dialog_bg_color ${c.bg};
+    @define-color dialog_fg_color ${c.fg};
+    @define-color sidebar_bg_color ${c.surface};
+    @define-color sidebar_fg_color ${c.fg};
+  '';
+
+  gtkSelectionRules = ''
+    selection,
+    *:selected,
+    row:selected,
+    button:checked,
+    button:active,
+    switch:checked {
+      background-color: ${c.accentDim};
+      color: ${c.fg};
+    }
+
+    button:hover {
+      background-color: ${c.surfaceAlt};
+    }
+  '';
 in {
   # the palette is exported so home.nix and the generated configs read it
   # from here and nowhere else
@@ -163,42 +202,8 @@ in {
         name = "Papirus-Dark";
         package = pkgs.papirus-icon-theme;
       };
-      gtk3.extraCss = ''
-        @define-color accent_bg_color ${c.accent};
-        @define-color accent_fg_color ${c.bg};
-        @define-color accent_color ${c.accent};
-
-        @define-color window_bg_color ${c.bg};
-        @define-color window_fg_color ${c.fg};
-        @define-color view_bg_color ${c.surface};
-        @define-color view_fg_color ${c.fg};
-        @define-color headerbar_bg_color ${c.surface};
-        @define-color headerbar_fg_color ${c.fg};
-        @define-color headerbar_border_color ${c.border};
-        @define-color card_bg_color ${c.surface};
-        @define-color card_fg_color ${c.fg};
-        @define-color popover_bg_color ${c.surfaceAlt};
-        @define-color popover_fg_color ${c.fg};
-        @define-color dialog_bg_color ${c.bg};
-        @define-color dialog_fg_color ${c.fg};
-        @define-color sidebar_bg_color ${c.surface};
-        @define-color sidebar_fg_color ${c.fg};
-
-        selection,
-        *:selected,
-        row:selected,
-        button:checked,
-        button:active,
-        switch:checked {
-          background-color: ${c.accentDim};
-          color: ${c.fg};
-        }
-
-        button:hover {
-          background-color: ${c.surfaceAlt};
-        }
-      '';
-      gtk4.extraCss = config.gtk.gtk3.extraCss;
+      gtk3.extraCss = gtkColors;
+      gtk4.extraCss = gtkColors + gtkSelectionRules;
     };
 
     dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
@@ -314,7 +319,8 @@ in {
       window {
         margin: 0px;
         background-color: ${palette.wofiBg};
-        border: 1px solid ${c.border};
+        border: 2px solid ${palette.wofiBorder};
+        border-radius: 16px;
       }
 
       #input {
