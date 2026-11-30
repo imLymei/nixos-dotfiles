@@ -33,11 +33,11 @@ local menu = "wofi"
 -------------------
 
 hl.on("hyprland.start", function()
-	hl.dispatch(hl.dsp.focus({ monitor = main }))
 	hl.exec_cmd("hyprctl setcursor Bibata-Modern-Classic 24")
 	hl.exec_cmd("hyprpaper")
 	hl.exec_cmd("waybar")
 	hl.exec_cmd("hypridle")
+	hl.dispatch(hl.dsp.focus({ workspace = 1 }))
 end)
 
 -------------------------------
