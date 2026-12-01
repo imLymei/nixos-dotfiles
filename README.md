@@ -8,6 +8,8 @@ never hand-edited.
 This file is written for humans first; the same rules apply to AI agents
 working in the repo.
 
+![desktop](assets/desktop.jpg)
+
 ## Quick start
 
 ```bash
@@ -25,11 +27,11 @@ covers (`programs.*`, `services.*`, `gtk.*`, `xdg.*` …). External config
 files under `config/` are reserved for extreme cases where nix cannot drive
 the app — today exactly four:
 
-| file | why it can't be nix |
-|---|---|
-| `config/hypr/hyprland.lua` | hyprland lua config, chosen deliberately |
-| `config/fastfetch/` | fastfetch has no HM module |
-| `config/nvim/` | LazyVim owns its config tree |
+| file                                      | why it can't be nix                          |
+| ----------------------------------------- | -------------------------------------------- |
+| `config/hypr/hyprland.lua`                | hyprland lua config, chosen deliberately     |
+| `config/fastfetch/`                       | fastfetch has no HM module                   |
+| `config/nvim/`                            | LazyVim owns its config tree                 |
 | `config/hypr/{hyprpaper.conf,colors.lua}` | read by the hyprland.lua / hyprpaper runtime |
 
 If you ever want to add a new file under `config/`, justify it in a comment
@@ -37,13 +39,13 @@ right there.
 
 ## Repo layout
 
-| path | role |
-|---|---|
-| `flake.nix` | inputs pinned to `nixpkgs/26.05` + home-manager `release-26.05`; wires everything. `backupFileExtension = "backup"`. |
+| path                | role                                                                                                                                                                                                              |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `flake.nix`         | inputs pinned to `nixpkgs/26.05` + home-manager `release-26.05`; wires everything. `backupFileExtension = "backup"`.                                                                                              |
 | `configuration.nix` | system: boot/NVIDIA, pipewire, `environment.systemPackages` = **session-critical software** (git, neovim, kitty, waybar, hyprpaper, wofi, mako, grim/slurp/wl-clipboard, …), fonts (`nerd-fonts.jetbrains-mono`). |
-| `home.nix` | per-user **behavior**: enable flags, HM module config, `home.packages` = **user-specific software only** (fastfetch, zed, discord, steam, dev tools …), the `config/` symlinks. Contains zero color literals. |
-| `theme.nix` | per-user **colors**: the one palette, plus gtk css, kitty ANSI, waybar style, wofi style, mako colors, cursor. |
-| `config/` | the four exceptions above, symlinked wholesale into `~/.config`. |
+| `home.nix`          | per-user **behavior**: enable flags, HM module config, `home.packages` = **user-specific software only** (fastfetch, zed, discord, steam, dev tools …), the `config/` symlinks. Contains zero color literals.     |
+| `theme.nix`         | per-user **colors**: the one palette, plus gtk css, kitty ANSI, waybar style, wofi style, mako colors, cursor.                                                                                                    |
+| `config/`           | the four exceptions above, symlinked wholesale into `~/.config`.                                                                                                                                                  |
 
 ## Theming: one palette, gruvbox
 
@@ -51,16 +53,16 @@ right there.
 orange as the primary accent (gruvbox defaults to yellow; orange matches the
 warm fresco wallpapers). Every surface is expressed through roles:
 
-| role | hex | used for |
-|---|---|---|
-| `bg` | `#1d2021` | waybar, wofi, kitty, notifications base |
-| `surface` / `surfaceAlt` | `#282828` / `#3c3836` | raised panels (gtk views, popovers) |
-| `border` | `#504945` | frames, inactive borders |
-| `fg` / `fgBright` | `#ebdbb2` / `#fbf1c7` | text |
-| `muted` | `#a89984` | secondary text |
-| `accent` | `#fe8019` | active things: ws indicator, borders, cursor |
-| `accentDim` | `#665c54` | selections/fills (gruvbox visual bg) |
-| `red`/`green`/`yellow`/`blue`/`purple`/`cyan` + `*Bright` | gruvbox dark/bright pairs | ANSI + semantic (urgent = `red`) |
+| role                                                      | hex                       | used for                                     |
+| --------------------------------------------------------- | ------------------------- | -------------------------------------------- |
+| `bg`                                                      | `#1d2021`                 | waybar, wofi, kitty, notifications base      |
+| `surface` / `surfaceAlt`                                  | `#282828` / `#3c3836`     | raised panels (gtk views, popovers)          |
+| `border`                                                  | `#504945`                 | frames, inactive borders                     |
+| `fg` / `fgBright`                                         | `#ebdbb2` / `#fbf1c7`     | text                                         |
+| `muted`                                                   | `#a89984`                 | secondary text                               |
+| `accent`                                                  | `#fe8019`                 | active things: ws indicator, borders, cursor |
+| `accentDim`                                               | `#665c54`                 | selections/fills (gruvbox visual bg)         |
+| `red`/`green`/`yellow`/`blue`/`purple`/`cyan` + `*Bright` | gruvbox dark/bright pairs | ANSI + semantic (urgent = `red`)             |
 
 `theme.nix` derives everything else — `rgba(...)` alpha variants (`barBg`,
 `wofiBg`, …) via a hex→rgb helper — so no other file may hardcode an rgb
@@ -87,13 +89,13 @@ when you change the palette**):
 3. `config/fastfetch/bunny.txt` — the logo art carries `38;2;…` codes;
    remap the codes with find/replace, never touch the glyphs.
 4. nvim uses `gruvbox.nvim` with `contrast = "hard"` (`config/nvim/lua/
-   plugins/colorscheme.lua`) — gruvbox's own accents, intentionally close
+plugins/colorscheme.lua`) — gruvbox's own accents, intentionally close
    to the desktop.
 
 ## Rules learned the hard way
 
 - **Whole-directory symlinks only.** Switching a `home.file` dir-link to
-  per-file links (or generating a path *inside* a linked dir) made HM create
+  per-file links (or generating a path _inside_ a linked dir) made HM create
   the new links through the stale dir-symlink chain — which resolved into
   the repo: repo files became self-referencing store links and originals got
   moved to `*.backup`. Delete the old symlink before the first rebuild that
@@ -138,14 +140,14 @@ when you change the palette**):
 
 ## Live-reload cheatsheet
 
-| change | takes effect |
-|---|---|
-| `home.nix` / `theme.nix` / `configuration.nix` | `nixs` |
-| `hyprland.lua`, `colors.lua` | `hyprctl reload` (live via symlink) |
-| waybar | restart waybar (`waybar &`) |
-| mako colors | `nixs` then `kill $(pgrep mako) && systemctl --user start mako` |
-| nvim plugins/colors | `:Lazy sync` |
-| wallpapers | edit `config/hypr/hyprpaper.conf`, restart hyprpaper |
+| change                                         | takes effect                                                    |
+| ---------------------------------------------- | --------------------------------------------------------------- |
+| `home.nix` / `theme.nix` / `configuration.nix` | `nixs`                                                          |
+| `hyprland.lua`, `colors.lua`                   | `hyprctl reload` (live via symlink)                             |
+| waybar                                         | restart waybar (`waybar &`)                                     |
+| mako colors                                    | `nixs` then `kill $(pgrep mako) && systemctl --user start mako` |
+| nvim plugins/colors                            | `:Lazy sync`                                                    |
+| wallpapers                                     | edit `config/hypr/hyprpaper.conf`, restart hyprpaper            |
 
 ## Notes for AI agents
 
