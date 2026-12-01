@@ -120,6 +120,7 @@ in {
         nix flake update --flake ~/nixos-dotfiles/ \
         && sudo nixos-rebuild switch --flake ~/nixos-dotfiles#nixos
       '';
+      nixc = "nix-collect-garbage --delete-older-than 1d";
     };
     initExtra = ''
       export PATH="/home/lymei/.local/bin:$PATH"
