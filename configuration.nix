@@ -23,7 +23,29 @@
 
   nix.settings.experimental-features = ["nix-command" "flakes"];
   programs.nix-ld.enable = true;
-  programs.nix-ld.libraries = [config.hardware.nvidia.package];
+  programs.nix-ld.libraries = [
+    config.hardware.nvidia.package
+    pkgs.fontconfig
+    pkgs.freetype
+    pkgs.libGL
+    pkgs.vulkan-loader
+    pkgs.libX11
+    pkgs.libXcursor
+    pkgs.libXext
+    pkgs.libXi
+    pkgs.libXinerama
+    pkgs.libXrandr
+    pkgs.libXrender
+    pkgs.libxkbcommon
+    pkgs.wayland
+    pkgs.alsa-lib
+    pkgs.pulseaudio
+    pkgs.udev
+    pkgs.dbus
+    pkgs.zlib
+    pkgs.openssl
+    pkgs.icu
+  ];
 
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
@@ -132,6 +154,9 @@
       "image/avif" = "mpv.desktop";
     };
   };
+
+  environment.sessionVariables.DOTNET_ROOT = "${pkgs.dotnetCorePackages.sdk_11_0}/share/dotnet";
+  environment.sessionVariables.GODOT = "$HOME/.config/godotenv/godot/bin/godot";
 
   environment.etc."mpv/mpv.conf".text = ''
     # Fast startup defaults

@@ -68,6 +68,7 @@ in {
     playerctl
 
     nil
+    dotnetCorePackages.sdk_11_0
     nixd
     alejandra
     nodejs
@@ -126,7 +127,11 @@ in {
     '';
   };
 
-  home.sessionPath = ["$HOME/.local/bin/"];
+  home.sessionPath = [
+    "$HOME/.local/bin/"
+    "$HOME/.dotnet/tools"
+    "$HOME/.config/godotenv/godot/bin"
+  ];
 
   programs.git = {
     enable = true;
