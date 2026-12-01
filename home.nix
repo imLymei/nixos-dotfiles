@@ -74,6 +74,7 @@ in {
     gcc
     python3
     uv
+    rustup
     ripgrep
     fd
     lazygit
