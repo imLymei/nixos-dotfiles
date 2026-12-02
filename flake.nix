@@ -17,6 +17,7 @@
     omp.url = "github:can1357/oh-my-pi";
     utatte.url = "github:imLymei/utatte";
     deadlock-mod-manager.url = "github:deadlock-mod-manager/deadlock-mod-manager";
+    millennium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
   };
 
   outputs = {
@@ -27,6 +28,7 @@
   } @ inputs: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
+      specialArgs = {inherit inputs;};
       modules = [
         ./configuration.nix
         home-manager.nixosModules.home-manager

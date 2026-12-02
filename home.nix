@@ -62,7 +62,6 @@ in {
 
     zed-editor
     discord
-    steam
     inputs.deadlock-mod-manager.packages.${pkgs.stdenv.hostPlatform.system}.nightly
     spotify
     playerctl

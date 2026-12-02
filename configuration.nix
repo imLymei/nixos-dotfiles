@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  inputs,
   pkgs,
   ...
 }: {
@@ -170,6 +171,13 @@
     osc=no
     video-sync=desync
   '';
+
+  nixpkgs.overlays = [inputs.millennium.overlays.default];
+
+  programs.steam = {
+    enable = true;
+    package = pkgs.millennium-steam;
+  };
 
   programs.regreet = {
     enable = true;
