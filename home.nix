@@ -65,6 +65,7 @@ in {
     inputs.deadlock-mod-manager.packages.${pkgs.stdenv.hostPlatform.system}.nightly
     spotify
     playerctl
+    aseprite
 
     nil
     dotnetCorePackages.sdk_11_0
