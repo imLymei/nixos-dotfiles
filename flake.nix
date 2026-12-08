@@ -1,10 +1,10 @@
 {
   description = "Lymei's NixOS";
   inputs = {
-    nixpkgs.url = "nixpkgs/26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     zen-browser = {
@@ -17,7 +17,6 @@
     omp.url = "github:can1357/oh-my-pi";
     utatte.url = "github:imLymei/utatte";
     deadlock-mod-manager.url = "github:deadlock-mod-manager/deadlock-mod-manager";
-    millennium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
   };
 
   outputs = {

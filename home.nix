@@ -61,7 +61,6 @@ in {
     fastfetch
 
     zed-editor
-    discord
     inputs.deadlock-mod-manager.packages.${pkgs.stdenv.hostPlatform.system}.nightly
     spotify
     playerctl
@@ -93,6 +92,21 @@ in {
     # srcDir = "/home/lymei/projects/utatte";
 
     pollInterval = 0.2;
+  };
+
+  programs.vesktop = {
+    enable = true;
+
+    vencord.settings = {
+      autoUpdate = true;
+      autoUpdateNotification = true;
+      notifyAboutUpdates = true;
+
+      plugins = {
+        ClearURLs.enabled = true;
+        FixYoutubeEmbeds.enabled = true;
+      };
+    };
   };
 
   programs.zen-browser = {

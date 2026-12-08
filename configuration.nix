@@ -80,20 +80,89 @@
     package = config.boot.kernelPackages.nvidiaPackages.latest;
   };
 
-  services.greetd.settings.default_session.command = let
-    greeterHyprConf = pkgs.writeText "greetd-hyprland.conf" ''
-      monitor = DP-1, disable
-      monitor = DP-2, preferred, auto, 1
+  services.greetd = {
+    enable = true;
+    settings.default_session.command = let
+      greeterHyprConf = pkgs.writeText "greetd-hyprland.lua" ''
+        hl.monitor({ output = "DP-1", disabled = true})
+        hl.monitor({ output = "DP-2", mode = "preferred", position = "auto", scale = 1})
 
-      misc {
-        disable_hyprland_logo = true
-        disable_splash_rendering = true
+        hl.config({
+          misc = {
+            disable_hyprland_logo = true
+          }
+        })
+
+        hl.on("hyprland.start", function()
+          hl.exec_cmd("${pkgs.regreet}/bin/regreet; ${pkgs.hyprland}/bin/hyprctl dispatch exit")
+        end)
+      '';
+    in
+      lib.mkForce "${pkgs.hyprland}/bin/start-hyprland -- --config ${greeterHyprConf}";
+  };
+  services.displayManager.regreet = {
+    enable = true;
+
+    theme = {
+      name = "adw-gtk3-dark";
+      package = pkgs.adw-gtk3;
+    };
+    iconTheme = {
+      name = "Papirus-Dark";
+      package = pkgs.papirus-icon-theme;
+    };
+    cursorTheme = {
+      name = "Bibata-Modern-Classic";
+      package = pkgs.bibata-cursors;
+    };
+    font = {
+      name = "JetBrainsMono Nerd Font";
+      size = 13;
+      package = pkgs.nerd-fonts.jetbrains-mono;
+    };
+
+    extraCss = ''
+      window {
+        background-color: #1d2021;
+        color: #ebdbb2;
       }
 
-      exec-once = ${pkgs.regreet}/bin/regreet; ${pkgs.hyprland}/bin/hyprctl dispatch exit
+      entry {
+        background-color: #3c3836;
+        color: #ebdbb2;
+        border: 1px solid #504945;
+        border-radius: 6px;
+      }
+
+      entry:focus {
+        border-color: #fe8019;
+      }
+
+      button {
+        background-color: #3c3836;
+        color: #ebdbb2;
+        border: 1px solid #504945;
+        border-radius: 6px;
+      }
+
+      button:hover {
+        background-color: #504945;
+      }
+
+      button.suggested-action {
+        background-color: #fe8019;
+        color: #1d2021;
+      }
     '';
-  in
-    lib.mkForce "${pkgs.hyprland}/bin/start-hyprland -- --config ${greeterHyprConf}";
+
+    settings = {
+      background = {
+        path = "${./config/hypr/WallpaperTwo.png}";
+        fit = "Cover";
+      };
+      GTK.application_prefer_dark_theme = true;
+    };
+  };
 
   nixpkgs.config.allowUnfree = true;
 
@@ -172,75 +241,9 @@
     video-sync=desync
   '';
 
-  nixpkgs.overlays = [inputs.millennium.overlays.default];
-
   programs.steam = {
     enable = true;
-    package = pkgs.millennium-steam;
-  };
-
-  programs.regreet = {
-    enable = true;
-
-    theme = {
-      name = "adw-gtk3-dark";
-      package = pkgs.adw-gtk3;
-    };
-    iconTheme = {
-      name = "Papirus-Dark";
-      package = pkgs.papirus-icon-theme;
-    };
-    cursorTheme = {
-      name = "Bibata-Modern-Classic";
-      package = pkgs.bibata-cursors;
-    };
-    font = {
-      name = "JetBrainsMono Nerd Font";
-      size = 13;
-      package = pkgs.nerd-fonts.jetbrains-mono;
-    };
-
-    extraCss = ''
-      window {
-        background-color: #1d2021;
-        color: #ebdbb2;
-      }
-
-      entry {
-        background-color: #3c3836;
-        color: #ebdbb2;
-        border: 1px solid #504945;
-        border-radius: 6px;
-      }
-
-      entry:focus {
-        border-color: #fe8019;
-      }
-
-      button {
-        background-color: #3c3836;
-        color: #ebdbb2;
-        border: 1px solid #504945;
-        border-radius: 6px;
-      }
-
-      button:hover {
-        background-color: #504945;
-      }
-
-      button.suggested-action {
-        background-color: #fe8019;
-        color: #1d2021;
-      }
-    '';
-
-    settings = {
-      background = {
-        path = "${./config/hypr/WallpaperTwo.png}";
-        fit = "Cover";
-      };
-      GTK.application_prefer_dark_theme = true;
-    };
+    package = pkgs.steamWithMillennium;
   };
 
   programs.thunar = {
