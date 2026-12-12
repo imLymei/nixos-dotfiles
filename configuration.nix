@@ -62,7 +62,17 @@
   };
 
   services.gvfs.enable = true;
+  xdg.portal = {
+    enable = true;
+    extraPortals = [
+      pkgs.xdg-desktop-portal-gtk
+    ];
+  };
   services.tumbler.enable = true;
+
+  virtualisation.docker = {
+    enable = true;
+  };
 
   time.timeZone = "America/Sao_Paulo";
 
@@ -272,7 +282,7 @@
 
   users.users.lymei = {
     isNormalUser = true;
-    extraGroups = ["networkmanager" "wheel"];
+    extraGroups = ["networkmanager" "wheel" "docker"];
   };
 
   fonts.packages = with pkgs; [

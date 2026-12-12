@@ -65,6 +65,7 @@ in {
     spotify
     playerctl
     aseprite
+    discord
 
     nil
     dotnetCorePackages.sdk_11_0
@@ -94,20 +95,20 @@ in {
     pollInterval = 0.2;
   };
 
-  programs.vesktop = {
-    enable = true;
+  # programs.vesktop = {
+  #   enable = true;
 
-    vencord.settings = {
-      autoUpdate = true;
-      autoUpdateNotification = true;
-      notifyAboutUpdates = true;
+  #   vencord.settings = {
+  #     autoUpdate = true;
+  #     autoUpdateNotification = true;
+  #     notifyAboutUpdates = true;
 
-      plugins = {
-        ClearURLs.enabled = true;
-        FixYoutubeEmbeds.enabled = true;
-      };
-    };
-  };
+  #     plugins = {
+  #       ClearURLs.enabled = true;
+  #       FixYoutubeEmbeds.enabled = true;
+  #     };
+  #   };
+  # };
 
   programs.zen-browser = {
     enable = true;
@@ -201,6 +202,7 @@ in {
         "memory"
         "custom/gpu"
         "custom/separator"
+        "idle_inhibitor"
         "network"
         "clock"
       ];
@@ -225,6 +227,16 @@ in {
           default = ["󰕿" "󰖀" "󰕾"];
         };
         on-click = "pavucontrol";
+      };
+
+      idle_inhibitor = {
+        format = "{icon}";
+        format-icons = {
+          activated = "󰅶";
+          deactivated = "󰾪";
+        };
+        tooltip-format-activated = "Caffeine on";
+        tooltip-format-deactivated = "Caffeine off";
       };
 
       network = {

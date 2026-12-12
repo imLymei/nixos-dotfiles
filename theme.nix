@@ -271,6 +271,14 @@ in {
         color: ${c.fg};
       }
 
+      #idle_inhibitor {
+       padding: 0 10px;
+      }
+
+      #idle_inhibitor.activated {
+       color: #f9e2af;
+      }
+
       #workspaces button {
         padding: 0 10px;
         color: ${c.muted};
