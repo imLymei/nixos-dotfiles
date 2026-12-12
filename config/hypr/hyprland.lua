@@ -361,6 +361,18 @@ hl.window_rule({
 })
 
 hl.window_rule({
+	name = "idle-inhibit-fullscreen",
+	match = { class = ".*" },
+	idle_inhibit = "fullscreen",
+})
+
+hl.window_rule({
+	name = "idle-inhibit-steam-games",
+	match = { class = "^steam_app_.*" },
+	idle_inhibit = "focus",
+})
+
+hl.window_rule({
 	name = "zen-pip",
 	match = {
 		class = "zen-beta",
