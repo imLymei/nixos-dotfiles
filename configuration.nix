@@ -190,6 +190,7 @@
     wofi
     mako
     mpv
+    playerctl
     firefox
     pavucontrol
     pamixer
@@ -274,8 +275,8 @@
   programs.dconf.enable = true;
 
   nix.settings = {
-    extra-substituters = ["https://deadlock-mod-manager.cachix.org"];
-    extra-trusted-public-keys = [
+    substituters = ["https://deadlock-mod-manager.cachix.org"];
+    trusted-public-keys = [
       "deadlock-mod-manager.cachix.org-1:wUjtzL6yN2i9zTq1YrXHBr0mx3LP7tBGsosk3N+/A/M="
     ];
   };
