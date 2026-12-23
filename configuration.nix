@@ -14,6 +14,7 @@
     "nvidia_modeset"
     "nvidia_uvm"
     "nvidia_drm"
+    "ntsync"
   ];
   boot.kernelParams = [
     "nvidia-drm.modeset=1"
@@ -21,6 +22,7 @@
   ];
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  powerManagement.cpuFreqGovernor = "performance";
 
   nix.settings.experimental-features = ["nix-command" "flakes"];
   programs.nix-ld.enable = true;
@@ -88,6 +90,14 @@
     open = true;
     nvidiaSettings = true;
     package = config.boot.kernelPackages.nvidiaPackages.latest;
+  };
+  programs.gamemode = {
+    enable = true;
+    settings.gpu = {
+      apply_gpu_optimisations = "accept-responsibility";
+      gpu_device = 1;
+      nv_powermizer_mode = 1;
+    };
   };
 
   services.greetd = {
